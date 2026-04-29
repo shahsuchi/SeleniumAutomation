@@ -30,12 +30,19 @@ public class HttpRequests {
 		HashMap hm = new HashMap<String, String>();
 		hm.put("name", "suchi");
 		hm.put("job", "Automation engineer");
-		id = given().contentType("application/json")
-				.body(hm)
-				.when().post("https://reqres.in/api/users").jsonPath()
-				.getInt("id");
-//		.then().statusCode(201)
-//		.log().all();
+		String courseArr[]= {"selenium+","java"};
+		hm.put("course", courseArr);
+		id = given()
+        .contentType("application/json")
+        .body(hm)
+    .when()
+        .post("https://reqres.in/api/users")
+    .then()
+        .statusCode(201)
+        .log().all()
+        .extract() // Use extract() to get data after validation
+        .path("id")
+        ;
 
 	}
 
@@ -47,6 +54,7 @@ public class HttpRequests {
 		given().contentType("application/json").body(hm)
 				.when().put("https://reqres.in/api/users/"+id)
 		.then().statusCode(200)
+		.body("name",equalTo( "suchi"))
 		.log().all();
 
 	}

@@ -3,11 +3,11 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="testcase.AssesmnetTest">
+      <class name="testcase.RestAssuredTesting.ParsingJsonResponse">
         <methods>
-          <include name="openBrowser"/>
+          <include name="testJsonResonse2"/>
         </methods>
-      </class> <!-- testcase.AssesmnetTest -->
+      </class> <!-- testcase.RestAssuredTesting.ParsingJsonResponse -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->
